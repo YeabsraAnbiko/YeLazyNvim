@@ -154,7 +154,7 @@ return {
           vim.lsp.config("emmet_ls", {
             on_attach = on_attach,
             capabilities = capabilities,
-            filetypes = { "html", "css", "scss", "javascriptreact", "typescriptreact", "vue", "svelte", "xml" },
+            filetypes = { "html", "css", "scss", "javascriptreact", "typescriptreact", "vue", "svelte", "xml", "jsp" },
             init_options = { html = { options = { ["bem.enabled"] = true } } },
           })
           vim.lsp.enable("emmet_ls")

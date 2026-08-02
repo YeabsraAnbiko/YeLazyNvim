@@ -17,7 +17,7 @@ vim.opt.laststatus = 3
 
 -- Line numbers
 vim.opt.number = true -- Enable line numbers
-vim.opt.relativenumber = true -- Enable relative line numbers
+-- vim.opt.relativenumber = true -- Enable relative line numbers
 vim.opt.cursorline = true -- Highlight the current line
 
 -- Wrapping settings

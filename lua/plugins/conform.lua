@@ -39,6 +39,11 @@ return {
           html = { "prettierd" },
           java = { "google_java_format" },
           sql = { "sql_formatter" },
+          bash = { "shfmt" },
+          sh = { "shfmt" },
+          zsh = { "shfmt" },
+          python = {"black"},
+          jsp = { "prettierd" }
         },
       })
     end,

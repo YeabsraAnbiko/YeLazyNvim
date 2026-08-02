@@ -47,6 +47,7 @@ function M.setup()
       java = {
         configuration = {
           updateBuildConfiguration = "interactive",
+          autobuild = { enabled = true },
         },
         maven = {
           downloadSources = true,
