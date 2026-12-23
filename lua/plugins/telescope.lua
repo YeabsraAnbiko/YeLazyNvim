@@ -27,11 +27,13 @@ return {
           },
 
           file_ignore_patterns = {
-            "node_modules",
+            "node_modules/",
             "%.git/",
-            "dist",
-            "target",
-            "%.lock",
+            "^dist/",
+            "/dist/",
+            "^target/",
+            "/target/",
+            "%.lock$",
           },
 
           mappings = {
@@ -97,7 +99,13 @@ return {
 
       -- Search
 
-      { "<leader>sp", require("telescope.builtin").spell_suggest, desc = "Spell Suggest" },
+      {
+        "<leader>sp",
+        function()
+          require("telescope.builtin").spell_suggest()
+        end,
+        desc = "Spell Suggest",
+      },
       {
         "<leader>fg",
         function()

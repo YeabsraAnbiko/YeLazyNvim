@@ -8,7 +8,7 @@ return {
         "<leader>fd",
         function()
           require("conform").format({
-            lsp_fallback = true,
+            lsp_format = "fallback",
             async = false,
           })
         end,

@@ -97,30 +97,35 @@ return {
               fallback()
             end
           end,
-          ["<Tab>"] = function(fallback)
+          ["<Tab>"] = cmp.mapping(function(fallback)
             if cmp.visible() then
               cmp.select_next_item()
+            elseif luasnip.locally_jumpable(1) then
+              luasnip.jump(1)
             else
               fallback()
             end
-          end,
-          ["<S-Tab>"] = function(fallback)
+          end, { "i", "s" }),
+          ["<S-Tab>"] = cmp.mapping(function(fallback)
             if cmp.visible() then
               cmp.select_prev_item()
+            elseif luasnip.locally_jumpable(-1) then
+              luasnip.jump(-1)
             else
               fallback()
             end
-          end,
+          end, { "i", "s" }),
         }),
         completion = {
           completeopt = "menu,menuone,noselect",
         },
         sources = cmp.config.sources({
-          { name = "nvim_lsp", group_index = 1 },
-          { name = "luasnip", group_index = 5 },
-          { name = "path", group_index = 4 },
-          { name = "buffer", group_index = 3 },
-          { name = "copilot", group_index = 2 },
+          { name = "nvim_lsp" },
+          { name = "copilot" },
+          { name = "luasnip" },
+        }, {
+          { name = "path" },
+          { name = "buffer" },
         }),
       })
 
@@ -138,7 +143,6 @@ return {
           { name = "cmdline" },
         }, {
           { name = "buffer" },
-          { name = "nvim_lua" },
         }),
       })
     end,

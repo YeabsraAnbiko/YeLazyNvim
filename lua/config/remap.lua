@@ -11,11 +11,9 @@ end)
 -- Key mappings
 local opts = { noremap = true, silent = true }
 
-vim.g.mapleader = " "
-
 -- Move selected lines in visual mode
-set("v", "<C-j>", ":m '>+1<CR>gv=gv", opts)
-set("v", "<C-k>", ":m '<-2<CR>gv=gv", opts)
+set("x", "<C-j>", ":m '>+1<CR>gv=gv", opts)
+set("x", "<C-k>", ":m '<-2<CR>gv=gv", opts)
 
 -- Center search movements
 set("n", "<C-u>", "<C-u>zz", opts)
@@ -23,8 +21,7 @@ set("n", "<C-d>", "<C-d>zz", opts)
 set("n", "n", "nzzzv", opts)
 
 -- Toggle spellcheck
-set("n", "<C-l>", ":setlocal spell! spell?<CR>", opts)
-set("i", "<C-l>", "<C-o>:setlocal spell! spell?<CR>", opts)
+set("n", "<leader>ts", ":setlocal spell! spell?<CR>", opts)
 
 -- Toggle search highlight
 
@@ -37,9 +34,9 @@ set("n", "<CR>", function()
   end
 end, { expr = true })
 -- using system clipboard
-set({ "n", "v", "x" }, "<leader>p", '"+p', opts)
-set({ "n", "v", "x" }, "<leader>y", '"+y', opts)
+set({ "n", "x" }, "<leader>p", '"+p', opts)
+set({ "n", "x" }, "<leader>y", '"+y', opts)
 
 set("n", "<leader>tn", ":tabnew<CR>", opts)
 set("n", "<leader>tc", ":tabclose<CR>", opts)
-set("t", "<C-[>", "<C-\\><C-n>", opts)
+set("t", "<Esc><Esc>", "<C-\\><C-n>", opts)

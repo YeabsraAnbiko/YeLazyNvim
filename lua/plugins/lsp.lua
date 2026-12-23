@@ -51,11 +51,11 @@ return {
       local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
       local on_attach = function(client, bufnr)
-        if client.supports_method("textDocument/documentSymbol") then
+        if client:supports_method("textDocument/documentSymbol") then
           navic.attach(client, bufnr)
         end
 
-        if client.supports_method("textDocument/documentHighlight") then
+        if client:supports_method("textDocument/documentHighlight") then
           local group = vim.api.nvim_create_augroup("lsp_document_highlight_" .. bufnr, { clear = true })
 
           vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
@@ -90,7 +90,7 @@ return {
       }
 
       require("mason-lspconfig").setup({
-        ensure_installed = servers,
+        ensure_installed = vim.list_extend({ "jdtls" }, servers),
         automatic_enable = {
           exclude = {
             "jdtls",
@@ -129,13 +129,6 @@ return {
               "php",
               "blade",
             },
-            root_dir = require("lspconfig.util").root_pattern(
-              "tailwind.config.js",
-              "tailwind.config.ts",
-              "postcss.config.js",
-              "package.json",
-              ".git"
-            ),
             settings = {
               tailwindCSS = {
                 experimental = {

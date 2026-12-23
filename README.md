@@ -14,7 +14,16 @@
 - **Performance-Oriented**  
     Aggressive lazy-loading (`VeryLazy`, `BufReadPre`, `InsertEnter`, keybind triggers) ensures fast startup and responsive editing.
 - **Developer-Centric UX**  
-    Breadcrumbs, folding, formatting-on-save, Git integration, AI assistance, and polished defaults.
+    Breadcrumbs, folding, on-demand formatting (`<leader>fd`), Git integration, AI assistance, and polished defaults.
+
+---
+
+## Requirements
+
+- Neovim 0.11 or newer
+- `git`, `make` and a C compiler
+- [`tree-sitter` CLI](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md) to build parsers
+- Java 21 or newer for Java support
 
 ---
 
@@ -96,7 +105,7 @@ You can easily:
 
 ### Formatting & Code Quality
 
-- **conform.nvim** - Fast, async code formatting (format-on-save ready)
+- **conform.nvim** - Fast, async code formatting (run with `<leader>fd`)
 
 ---
 
@@ -160,7 +169,7 @@ You can easily:
 
 ## License
 
-This project is licensed under the **MIT License**. See the `LICENSE` file for details.
+This project is licensed under the **MIT License**.
 
 ---
 

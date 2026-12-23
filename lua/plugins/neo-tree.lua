@@ -15,8 +15,6 @@ return {
     },
 
     config = function()
-      local telescope = require("telescope.builtin")
-
       local icons = {
         folder_closed = "",
         folder_open = "",
@@ -133,12 +131,12 @@ return {
               ["H"] = "toggle_hidden",
 
               ["<leader>g"] = function()
-                telescope.live_grep({
+                require("telescope.builtin").live_grep({
                   cwd = require("neo-tree.sources.manager").get_state("filesystem").path,
                 })
               end,
               ["f"] = function()
-                telescope.find_files({
+                require("telescope.builtin").find_files({
                   cwd = require("neo-tree.sources.manager").get_state("filesystem").path,
                   hidden = true,
                 })

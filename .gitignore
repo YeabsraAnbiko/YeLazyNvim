@@ -12,9 +12,6 @@
 *.swo
 *.swp
 
-# === lazy-lock.json ===
-lazy-lock.json
-
 # === Logs ===
 *.log
 logs/

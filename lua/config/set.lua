@@ -28,9 +28,12 @@ vim.opt.backup = false
 vim.opt.swapfile = false
 
 vim.opt.undofile = true -- Enable persistent undo files
+local undodir = vim.fn.expand("~/.nvim/undodir")
+vim.fn.mkdir(undodir, "p")
+vim.opt.undodir = undodir
 
 -- Search settings
-vim.opt.hlsearch = false -- Disable search result highlighting
+vim.opt.hlsearch = true -- Highlight matches, <CR> clears them
 vim.opt.incsearch = true -- Enable incremental search
 vim.opt.ignorecase = true -- Ignore case in search
 vim.opt.smartcase = true -- Override ignorecase if uppercase letters are used
@@ -74,7 +77,9 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Highlight when yanking (copying) text",
   group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
   callback = function()
-    vim.highlight.on_yank()
+    -- on_yank was renamed to hl_op in newer Neovim
+    local hl = vim.hl
+    ;(hl.hl_op or hl.on_yank)()
   end,
 })
 
@@ -88,18 +93,5 @@ vim.diagnostic.config({
     },
   },
 })
-
-function Bgvis()
-  vim.cmd([[
-  hi Normal guibg=NONE ctermbg=NONE
-  hi NonText guibg=NONE ctermbg=NONE
-  hi NormalNC guibg=NONE ctermbg=NONE
-  hi LineNr guibg=NONE ctermbg=NONE
-  hi Folded guibg=NONE ctermbg=NONE
-  hi EndOfBuffer guibg=NONE ctermbg=NONE
-  hi NormalFloat guibg=NONE
-  hi FloatBorder guibg=NONE
-]])
-end
 
 vim.opt.list = true

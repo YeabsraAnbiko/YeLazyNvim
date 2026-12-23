@@ -12,12 +12,9 @@ return {
       local dap = require("dap")
       local dapui = require("dapui")
 
-      -- Setup mason and mason-nvim-dap
-      require("mason").setup()
-
       require("mason-nvim-dap").setup({
+        ensure_installed = { "javadbg", "javatest" },
         automatic_installation = true,
-        automatic_setup = true,
         handlers = {}, -- auto-setup all default adapters
       })
 
@@ -54,7 +51,7 @@ return {
       { "<leader>di", "<cmd>DapStepInto<cr>", desc = "Step Into" },
       { "<leader>do", "<cmd>DapStepOver<cr>", desc = "Step Over" },
       { "<leader>du", "<cmd>DapStepOut<cr>", desc = "Step Out" },
-      { "<leader>dr", "<cmd>DapReplOpen<cr>", desc = "Open REPL" },
+      { "<leader>dr", "<cmd>DapToggleRepl<cr>", desc = "Toggle REPL" },
       { "<leader>dt", "<cmd>DapTerminate<cr>", desc = "Terminate Debugger" },
     },
   },

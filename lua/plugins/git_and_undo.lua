@@ -68,7 +68,9 @@ return {
           if vim.wo.diff then
             return "]c"
           end
-          vim.schedule(require("gitsigns").next_hunk)
+          vim.schedule(function()
+            require("gitsigns").nav_hunk("next")
+          end)
           return "<Ignore>"
         end,
         desc = "Next Git hunk",
@@ -80,7 +82,9 @@ return {
           if vim.wo.diff then
             return "[c"
           end
-          vim.schedule(require("gitsigns").prev_hunk)
+          vim.schedule(function()
+            require("gitsigns").nav_hunk("prev")
+          end)
           return "<Ignore>"
         end,
         desc = "Previous Git hunk",
@@ -112,9 +116,9 @@ return {
       {
         "<leader>hu",
         function()
-          require("gitsigns").undo_stage_hunk()
+          require("gitsigns").stage_hunk()
         end,
-        desc = "Undo stage hunk",
+        desc = "Unstage hunk (on a staged sign)",
       },
       {
         "<leader>hR",
@@ -161,9 +165,9 @@ return {
       {
         "<leader>td",
         function()
-          require("gitsigns").toggle_deleted()
+          require("gitsigns").preview_hunk_inline()
         end,
-        desc = "Toggle deleted lines",
+        desc = "Preview deleted lines inline",
       },
 
       -- Actions (visual mode)
@@ -188,10 +192,6 @@ return {
 
   {
     "mbbill/undotree",
-    config = function()
-      local home = os.getenv("HOME") or os.getenv("USERPROFILE") -- Windows fallback
-      vim.opt.undodir = home .. "/.nvim/undodir"
-    end,
     keys = {
       { "<leader>U", ":UndotreeToggle<CR>", desc = "Toggle Undotree" },
     },
