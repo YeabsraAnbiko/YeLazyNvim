@@ -114,6 +114,9 @@ return {
             enabled = true,
           },
 
+          -- collect more matches before the search stops (default is 50)
+          search_limit = 500,
+
           hijack_netrw_behavior = "open_current",
           use_libuv_file_watcher = true,
 
@@ -130,24 +133,18 @@ return {
               ["u"] = "navigate_up",
               ["H"] = "toggle_hidden",
 
-              ["<leader>g"] = function()
-                require("telescope.builtin").live_grep({
-                  cwd = require("neo-tree.sources.manager").get_state("filesystem").path,
-                })
-              end,
-              ["f"] = function()
-                require("telescope.builtin").find_files({
-                  cwd = require("neo-tree.sources.manager").get_state("filesystem").path,
-                  hidden = true,
-                })
-              end,
-
-              ["F"] = "fuzzy_finder_directory",
-              ["/"] = "filter_on_submit",
+              -- built-in fzy search under the tree root (follows :pwd)
+              ["/"] = "fuzzy_sorter",
+              ["f"] = "fuzzy_sorter",
+              ["F"] = "fuzzy_sorter_directory",
               ["a"] = { "add", config = { show_path = "relative" } },
               ["d"] = "add_directory",
               ["D"] = "delete",
               ["i"] = "show_file_details",
+            },
+            fuzzy_finder_mappings = {
+              ["<C-j>"] = "move_cursor_down",
+              ["<C-k>"] = "move_cursor_up",
             },
           },
         },
