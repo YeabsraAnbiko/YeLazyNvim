@@ -90,13 +90,25 @@ return {
       }
 
       require("mason-lspconfig").setup({
-        ensure_installed = vim.list_extend({ "jdtls" }, servers),
         automatic_enable = {
           exclude = {
             "jdtls",
           },
         },
       })
+
+      -- install missing servers only when there is a connection
+      require("config.net").when_online(function()
+        require("mason-registry").refresh(vim.schedule_wrap(function(success)
+          if not success then
+            return
+          end
+          local settings = require("mason-lspconfig.settings").current
+          settings.ensure_installed = vim.list_extend({ "jdtls" }, servers)
+          require("mason-lspconfig.features.ensure_installed")()
+          settings.ensure_installed = {}
+        end))
+      end)
 
       for _, server in ipairs(servers) do
         if server == "lua_ls" then

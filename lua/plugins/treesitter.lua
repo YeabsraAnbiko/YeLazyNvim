@@ -34,7 +34,9 @@ return {
 
       -- The main branch needs the tree-sitter CLI to build parsers
       if vim.fn.executable("tree-sitter") == 1 then
-        ts.install(parsers)
+        require("config.net").when_online(function()
+          ts.install(parsers)
+        end)
       else
         vim.notify("Install the tree-sitter CLI to build parsers", vim.log.levels.WARN)
       end

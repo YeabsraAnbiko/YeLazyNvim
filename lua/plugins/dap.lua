@@ -13,10 +13,13 @@ return {
       local dapui = require("dapui")
 
       require("mason-nvim-dap").setup({
-        ensure_installed = { "javadbg", "javatest" },
-        automatic_installation = true,
         handlers = {}, -- auto-setup all default adapters
       })
+
+      require("config.net").when_online(function()
+        require("mason-nvim-dap.settings").current.ensure_installed = { "javadbg", "javatest" }
+        require("mason-nvim-dap.ensure_installed")()
+      end)
 
       dap.configurations.java = {
         {
